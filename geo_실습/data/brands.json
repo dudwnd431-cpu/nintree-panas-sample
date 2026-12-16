@@ -1,0 +1,106 @@
+{
+  "_설명": "지식 지도(정답표)의 축소판입니다. 우리 호텔과 경쟁 호텔의 이름(별칭)과 공식 사이트를 적습니다.",
+  "own": "나인트리 명동 2",
+  "brands": {
+    "나인트리 명동 2": {
+      "aliases": [
+        "나인트리 명동 2",
+        "나인트리 명동2",
+        "나인트리 바이 파르나스 서울 명동 II",
+        "나인트리 바이 파르나스 서울 명동 2",
+        "Nine Tree Myeongdong 2"
+      ],
+      "official_domain": "ninetreehotel.com",
+      "short": "우리"
+    },
+    "르메르디앙 명동": {
+      "aliases": [
+        "르메르디앙 명동",
+        "르메르디앙 서울 명동",
+        "Le Meridien Seoul Myeongdong"
+      ],
+      "official_domain": "marriott.com",
+      "short": "르메르디앙"
+    },
+    "롯데시티호텔 명동": {
+      "aliases": [
+        "롯데시티호텔 명동",
+        "롯데시티 명동",
+        "Lotte City Hotel Myeongdong"
+      ],
+      "official_domain": "lottehotel.com",
+      "short": "롯데시티"
+    },
+    "신라스테이 명동": {
+      "aliases": [
+        "신라스테이 명동",
+        "신라스테이 서울 명동",
+        "Shilla Stay Myeongdong"
+      ],
+      "official_domain": "shillastay.com",
+      "short": "신라스테이"
+    }
+  },
+  "domain_types": {
+    "tripadvisor.co.kr": "리뷰",
+    "agoda.com": "OTA",
+    "booking.com": "OTA",
+    "yeogi.com": "OTA",
+    "blog.naver.com": "블로그",
+    "map.naver.com": "지도·플레이스",
+    "news.example.kr": "언론"
+  },
+  "line_topics": {
+    "위치·접근": [
+      "위치",
+      "역에서",
+      "도보",
+      "접근",
+      "교통"
+    ],
+    "조식": [
+      "조식",
+      "뷔페",
+      "아침"
+    ],
+    "객실 크기": [
+      "객실",
+      "방 크기",
+      "룸"
+    ],
+    "가성비": [
+      "가성비",
+      "가격",
+      "요금"
+    ],
+    "청결": [
+      "청결",
+      "깔끔",
+      "위생"
+    ],
+    "직원 서비스": [
+      "직원",
+      "서비스",
+      "응대"
+    ]
+  },
+  "positive_words": [
+    "좋",
+    "편하",
+    "풍부",
+    "깔끔",
+    "친절",
+    "만족",
+    "넉넉",
+    "합리"
+  ],
+  "negative_words": [
+    "아쉽",
+    "단출",
+    "좁",
+    "불편",
+    "비싸",
+    "부족",
+    "대기가 길"
+  ]
+}
