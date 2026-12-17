@@ -3,77 +3,235 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>나인트리 명동 | 호텔 소개</title>
+  <meta name="theme-color" content="#f6f2eb">
+  <meta name="description" content="명동의 활기와 여유를 함께 누리는 나인트리 명동을 소개합니다.">
+  <title>나인트리 명동 | 도심 속 편안한 휴식</title>
   <style>
+    :root {
+      color-scheme: light;
+      --ink: #202a2a;
+      --muted: #68716d;
+      --paper: #f6f2eb;
+      --card: #fffdf9;
+      --green: #315b50;
+      --green-dark: #24463e;
+      --line: #e8e1d6;
+      --serif: Georgia, "Noto Serif KR", serif;
+      --sans: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; color: #20352b; background: #f6f3e9; font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans KR', 'Malgun Gothic', sans-serif; line-height: 1.6; }
-    .hero { position: relative; overflow: hidden; min-height: 350px; display: flex; align-items: center; background: #193d30; color: #fff9e9; }
-    .hero-inner, main { width: min(1060px, calc(100% - 48px)); margin: 0 auto; }
-    .hero-inner { position: relative; z-index: 1; padding: 58px 0 76px; }
-    .eyebrow { font-size: .75rem; font-weight: 700; letter-spacing: .24em; color: #c8d6ad; }
-    h1 { margin: 13px 0 4px; font-size: clamp(2.7rem, 7vw, 5rem); line-height: 1.2; letter-spacing: -.065em; }
-    .hero p { margin: 12px 0 0; font-size: clamp(1.1rem, 2.5vw, 1.5rem); color: #e1e7d4; }
-    .skyline { position: absolute; right: 0; bottom: 0; width: min(58%, 650px); height: 100%; opacity: .65; pointer-events: none; }
-    main { padding: 46px 0 52px; }
-    h2 { margin: 0 0 22px; font-size: 1.6rem; letter-spacing: -.04em; }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    article { padding: 24px; border: 1px solid #dedfce; border-radius: 16px; background: #fffdf6; }
-    .icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 13px; background: #e4ebd9; color: #31593e; }
-    .icon svg { width: 27px; height: 27px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-    h3 { margin: 17px 0 6px; font-size: 1.3rem; }
-    article p { margin: 0; color: #4b5b4f; }
-    .contact { margin-top: 34px; padding: 26px; border-radius: 16px; background: #e6eadb; text-align: center; }
-    .contact p { margin: 0 0 14px; color: #415448; }
-    .button { display: inline-block; padding: 12px 30px; border-radius: 999px; background: #123c29; color: white; font-weight: 700; text-decoration: none; }
-    .button:hover { background: #0b2a1b; }
-    .button:focus-visible { outline: 3px solid #507a35; outline-offset: 4px; }
-    @media (max-width: 680px) {
-      .hero { min-height: 285px; }
-      .hero-inner, main { width: calc(100% - 36px); }
-      .skyline { width: 70%; opacity: .26; }
-      .cards { grid-template-columns: 1fr; gap: 12px; }
-      main { padding-top: 30px; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    .page { width: min(100% - 40px, 1080px); margin: 0 auto; }
+    .hero {
+      min-height: 530px;
+      display: grid;
+      align-content: center;
+      padding: 86px 0 92px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::before {
+      width: 390px; height: 390px; right: 2%; top: 52px;
+      background: radial-gradient(circle at 38% 35%, #e6d4b8 0 18%, #d7c3a4 19% 42%, #c8b08d 43% 60%, #e7ddce 61% 100%);
+      opacity: .72;
+      box-shadow: 0 26px 70px #79674920;
+    }
+    .hero::after {
+      width: 250px; height: 250px; right: 22%; top: 220px;
+      border: 1px solid #315b5026;
+      box-shadow: 0 0 0 26px #315b5008, 0 0 0 52px #315b5006;
+    }
+    .eyebrow {
+      display: flex; align-items: center; gap: 12px;
+      color: var(--green); font-size: 12px; font-weight: 700;
+      letter-spacing: .18em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 30px; height: 1px; background: currentColor; }
+    h1 {
+      max-width: 580px; margin: 22px 0 18px;
+      font-family: var(--serif); font-size: clamp(52px, 8vw, 88px);
+      font-weight: 500; letter-spacing: -.065em; line-height: 1.12;
+    }
+    .hero-copy {
+      max-width: 450px; margin: 0; color: var(--muted);
+      font-size: clamp(16px, 2vw, 19px); line-height: 1.8; letter-spacing: -.025em;
+    }
+    .hero-note { margin-top: 43px; color: #7a817d; font-size: 11px; letter-spacing: .13em; }
+    .review-jump { display: inline-flex; margin-top: 15px; color: var(--green); font-size: 13px; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .reviews { margin-top: 74px; padding: 36px; background: #ede9df; border: 1px solid var(--line); }
+    .review-alert { margin: 24px 0 18px; padding: 17px 19px; border-left: 3px solid #b3834f; background: #fffaf1; color: #594d3d; font-size: 14px; line-height: 1.8; }
+    .review-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+    .review-source { padding: 21px; background: var(--card); border: 1px solid var(--line); }
+    .review-source strong { display: block; margin-bottom: 8px; font-family: var(--serif); font-size: 20px; font-weight: 500; }
+    .review-source p { margin: 0 0 14px; color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .review-source a { color: var(--green); font-size: 12px; font-weight: 700; text-underline-offset: 3px; }
+    .review-footnote { margin: 17px 0 0; color: #747b75; font-size: 11px; line-height: 1.7; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 22px; }
+    .section-kicker { margin: 0 0 9px; color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: .16em; }
+    h2 { margin: 0; font-family: var(--serif); font-size: clamp(28px, 4vw, 38px); font-weight: 500; letter-spacing: -.045em; }
+    .section-caption { margin: 0 0 3px; color: var(--muted); font-size: 13px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { color: inherit; text-decoration: none;
+      min-height: 280px; padding: 25px 25px 26px;
+      display: flex; flex-direction: column; align-items: flex-start;
+      background: var(--card); border: 1px solid var(--line); border-radius: 3px;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px #24352c0d; }
+    .card-top { display: flex; width: 100%; justify-content: space-between; align-items: center; }
+    .card-number { color: #8d958e; font-family: var(--serif); font-size: 13px; }
+    .icon {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border: 1px solid #dce5dc; border-radius: 50%; color: var(--green);
+      background: #f4f7f1;
+    }
+    .icon svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .card h3 { margin: 33px 0 10px; font-family: var(--serif); font-size: 25px; font-weight: 500; letter-spacing: -.04em; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; word-break: keep-all; }
+    .card-link { margin-top: auto; padding-top: 21px; color: var(--green); font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+    .review-teaser { margin-top: 30px; text-align: right; }
+    .review-teaser a { color: var(--green); font-size: 13px; font-weight: 700; text-decoration: none; }
+    .review-teaser a:hover { text-decoration: underline; }
+    .contact {
+      margin: 70px 0 28px; padding: 35px 40px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      background: var(--green); color: #fffdf8;
+    }
+    .contact p { margin: 0 0 7px; color: #c9d9d0; font-size: 11px; font-weight: 700; letter-spacing: .15em; }
+    .contact h2 { font-family: var(--serif); font-size: clamp(24px, 3vw, 31px); }
+    .button {
+      display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 15px;
+      padding: 0 20px; background: #fffdf8; color: var(--green-dark); text-decoration: none;
+      font-size: 13px; font-weight: 700; transition: background .2s ease, transform .2s ease;
+    }
+    .button:hover { background: #e9e4d8; transform: translateY(-2px); }
+    .button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+    footer { padding: 0 0 28px; text-align: center; color: #858b85; font-size: 11px; letter-spacing: .03em; }
+    @media (max-width: 700px) {
+      .page { width: min(100% - 32px, 540px); }
+      .hero { min-height: 490px; padding: 78px 0 70px; }
+      .hero::before { width: 250px; height: 250px; right: -75px; top: 58px; opacity: .45; }
+      .hero::after { width: 175px; height: 175px; right: 9%; top: 200px; }
+      h1 { max-width: 360px; }
+      .section-head { display: block; }
+      .section-caption { margin-top: 11px; }
+      .cards { grid-template-columns: 1fr; gap: 11px; }
+      .card { color: inherit; text-decoration: none; min-height: 230px; padding: 22px; }
+      .card h3 { margin-top: 22px; }
+      .review-grid { grid-template-columns: 1fr; }
+      .reviews { margin-top: 48px; padding: 25px 20px; }
+      .review-teaser { margin-top: 30px; text-align: right; }
+      .contact { margin-top: 48px; padding: 28px 23px; align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-  <header class="hero">
-    <svg class="skyline" viewBox="0 0 600 330" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-      <circle cx="432" cy="72" r="40" fill="#c0a76d" opacity=".65"/>
-      <path d="M0 302 L70 264 125 278 187 228 240 252 312 210 380 245 452 206 530 239 600 209 V330 H0Z" fill="#365e46"/>
-      <path d="M80 330 V279 H120 V259 H149 V330 M160 330 V275 H205 V245 H240 V330 M255 330 V261 H289 V246 H311 V330 M342 330 V267 H380 V237 H404 V330 M418 330 V251 H455 V226 H487 V330 M501 330 V245 H541 V214 H580 V330" fill="#67825b"/>
-      <path d="M317 330 V228 H323 V203 H328 V150 H333 V130 H337 V102 H341 V130 H345 V150 H350 V203 H355 V228 H361 V330Z" fill="#a3ad7d"/>
-      <path d="M0 320 Q160 293 290 314 T600 300 V330 H0Z" fill="#244936"/>
-    </svg>
-    <div class="hero-inner">
-      <div class="eyebrow">NINE TREE BY PARNAS</div>
-      <h1>나인트리 명동</h1>
-      <p>명동의 중심에서 즐기는 편안한 휴식</p>
-    </div>
-  </header>
   <main>
-    <h2>호텔 소개</h2>
-    <section class="cards" aria-label="호텔 정보">
-      <article>
-        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
-        <h3>위치</h3>
-        <p>서울 중구 명동에 자리해 쇼핑과 관광을 즐기기 좋은 위치입니다. 명동 II는 마른내로 28에 있습니다.</p>
-      </article>
-      <article>
-        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V8m0 8h18v3m0-3v-5a2 2 0 0 0-2-2H9v7M5 12h4V9H5z"/></svg></div>
-        <h3>객실</h3>
-        <p>여행 후 편안하게 쉴 수 있는 객실에서 여유로운 시간을 보내세요.</p>
-      </article>
-      <article>
-        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h13v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zm13 1h2a2 2 0 0 1 0 4h-2M7 22h11M8 3v3m4-3v3"/></svg></div>
-        <h3>조식</h3>
-        <p>호텔 레스토랑에서 든든한 아침 식사로 하루를 시작하세요.</p>
-      </article>
+    <header class="hero page">
+      <div class="eyebrow">Stay in the heart of Seoul</div>
+      <h1>나인트리<br>명동</h1>
+      <p class="hero-copy">명동의 활기와 서울 도심의 편안함을 함께 누리는 곳.<br>여행의 하루를 기분 좋게 시작하고 마무리해 보세요.</p>
+      <div class="hero-note">A RESTFUL MOMENT IN MYEONGDONG</div>
+      <a class="review-jump" href="#reviews">어제 OTA 리뷰 요약 보기 ↓</a>
+    </header>
+
+    <section class="page" aria-labelledby="stay-heading">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">YOUR STAY, YOUR WAY</p>
+          <h2 id="stay-heading">머무는 순간을 더 편안하게</h2>
+        </div>
+        <p class="section-caption">나인트리 명동에서 만나는 세 가지 즐거움</p>
+      </div>
+      <div class="cards">
+        <a class="card" href="https://www.ninetreehotels.com/ko/myeongdong1" target="_blank" rel="noopener noreferrer" aria-label="객실 정보 공식 페이지 열기">
+          <div class="card-top">
+            <span class="card-number">01 / STAY</span>
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 19.5v-8a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v8M3.5 15h17M7 9.5V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2.5M5.5 19.5v-2M18.5 19.5v-2"/></svg></span>
+          </div>
+          <h3>객실</h3>
+          <p>하루의 여정을 마치고 편안히 쉬어갈 수 있는 아늑한 공간을 만나보세요.</p>
+          <span class="card-link">REST &amp; RECHARGE</span>
+        </a>
+        <a class="card" href="https://www.ninetreehotels.com/ko/myeongdong1/dining/bonappetit" target="_blank" rel="noopener noreferrer" aria-label="조식 및 다이닝 공식 페이지 열기">
+          <div class="card-top">
+            <span class="card-number">02 / TASTE</span>
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11h16l-1.3 8H5.3L4 11ZM3 8h18M8 8V5M12 8V4M16 8V5M7 14h.01M12 14h.01M17 14h.01"/></svg></span>
+          </div>
+          <h3>조식</h3>
+          <p>든든한 아침 식사와 함께 서울에서의 하루를 산뜻하게 시작해 보세요.</p>
+          <span class="card-link">A FRESH START</span>
+        </a>
+        <a class="card" href="https://www.ninetreehotels.com/ko/hub/hotel-find" target="_blank" rel="noopener noreferrer" aria-label="호텔 위치 공식 페이지 열기">
+          <div class="card-top">
+            <span class="card-number">03 / EXPLORE</span>
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.5 10c0 5.2-7.5 11-7.5 11S4.5 15.2 4.5 10a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          </div>
+          <h3>위치</h3>
+          <p>쇼핑과 맛집, 서울의 다양한 볼거리를 둘러보기 좋은 명동에 자리합니다.</p>
+          <span class="card-link">IN THE HEART OF MYEONGDONG</span>
+        </a>
+      </div>
     </section>
-    <section class="contact" aria-label="예약 문의">
-      <p>나인트리 바이 파르나스 서울 명동 II 예약 문의</p>
-      <a class="button" href="tel:+82269670999">예약 문의</a>
+
+    <section class="reviews page" id="reviews" aria-labelledby="reviews-heading">
+      <p class="section-kicker">OTA REVIEW BRIEF · 2026.12.16</p>
+      <h2 id="reviews-heading">어제의 리뷰 요약</h2>
+      <div class="review-alert"><strong>어제 작성된 리뷰는 확인되지 않았습니다.</strong><br>현재 공개 검색으로 확인 가능한 OTA 화면에서는 2026년 12월 16일 작성 리뷰가 날짜별로 표시되지 않아, 해당 날짜 리뷰의 내용과 개수를 검증할 수 없습니다. 아래 평점과 경향은 어제 리뷰 요약이 아닌 각 OTA의 전체 후기 정보입니다.</div>
+      <div class="review-grid">
+        <article class="review-source">
+          <strong>Booking.com</strong>
+          <p>전체 평점 8.6/10 (후기 2,288개). 공개된 세부 항목에서 위치가 9.5/10으로 가장 높게 표시됩니다.</p>
+          <a href="https://www.booking.com/hotel/kr/nine-tree.ko.html" target="_blank" rel="noopener noreferrer">Booking.com 후기 보기 ↗</a>
+        </article>
+        <article class="review-source">
+          <strong>Hotels.com</strong>
+          <p>전체 평점 8.8/10 (후기 약 1,056개). 노출된 후기 문구에서는 명동 관광에 편리한 위치가 언급됩니다.</p>
+          <a href="https://kr.hotels.com/ho419232/nainteuli-hotel-myeongdong-seoul-hangug/" target="_blank" rel="noopener noreferrer">Hotels.com 후기 보기 ↗</a>
+        </article>
+      </div>
+      <p class="review-footnote">확인 기준일 2026년 12월 17일. 평점과 후기 수는 OTA 페이지에 노출된 값이며 변경될 수 있습니다. 날짜별 리뷰 조회는 각 OTA 페이지에서 확인해 주세요.</p>
+    </section>
+    <section class="review-teaser page" aria-label="지난달 투숙객 후기">
+      <a href="reviews.html">2026년 11월 투숙객 후기 요약 보기 <span aria-hidden="true">↗</span></a>
+    </section>
+    <section class="contact page" aria-labelledby="contact-heading">
+      <div>
+        <p>PLAN YOUR NEXT STAY</p>
+        <h2 id="contact-heading">나인트리 명동에서 만나요</h2>
+      </div>
+      <a class="button" href="https://www.ninetreehotels.com/ko/hub/about-us/customer-inquiry" target="_blank" rel="noopener noreferrer">
+        예약 문의 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
+      </a>
     </section>
   </main>
+  <footer class="page">NINE TREE HOTEL MYEONGDONG · SEOUL</footer>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
